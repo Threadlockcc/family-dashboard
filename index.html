@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Dashboard</title>
+</head>
+<body style="margin:0;background:#080b12;color:#f4f6fb;font-family:system-ui,sans-serif">
+<p id="m" style="padding:24px">Loading the dashboard…</p>
+<script>
+// This page only loads the latest dashboard, so it never needs to be re-downloaded.
+fetch('https://tdfrnkvtxntlaxmjjhlp.supabase.co/storage/v1/object/public/app/dashboard.html?t=' + Date.now())
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(function (html) { document.open(); document.write(html); document.close(); })
+  .catch(function () { document.getElementById('m').textContent = 'Could not load the dashboard. Check your internet connection and refresh.'; });
+</script>
+</body>
+</html>
